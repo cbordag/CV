@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV | Camilo Borda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      body { background: white !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .cv-sheet { box-shadow: none !important; border: none !important; max-width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="bg-zinc-100 text-zinc-900 font-sans antialiased py-8 px-4">
+
+  <!-- Action Bar (Hidden when printing/saving as PDF) -->
+  <div class="no-print max-w-4xl mx-auto mb-4 flex justify-between items-center">
+    <span id="status" class="text-xs font-medium text-zinc-500">Syncing with Google Sheets...</span>
+    <button onclick="window.print()" class="px-4 py-2 bg-zinc-900 hover:bg-zinc-700 text-white text-sm font-medium rounded-lg transition">
+      Download / Print PDF
+    </button>
+  </div>
+
+  <!-- CV Container -->
+  <main class="cv-sheet max-w-4xl mx-auto bg-white border border-zinc-200 shadow-sm rounded-xl p-8 md:p-12">
+    
+    <!-- Header -->
+    <header class="border-b border-zinc-200 pb-6 mb-6">
+      <h1 id="cv-name" class="text-3xl font-bold tracking-tight text-zinc-950 uppercase">Loading...</h1>
+      <p id="cv-title" class="text-lg font-medium text-emerald-700 mt-1"></p>
+      <div id="cv-contact" class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-zinc-600 mt-3"></div>
+      <p id="cv-summary" class="text-sm text-zinc-700 mt-4 leading-relaxed"></p>
+    </header>
+
+    <!-- Experience -->
+    <section class="mb-7">
+      <h2 class="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-4">Experience</h2>
+      <div id="cv-experience" class="space-y-5"></div>
+    </section>
+
+    <!-- Skills & Education Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-zinc-200">
+      <section class="md:col-span-2">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Skills</h2>
+        <div id="cv-skills" class="space-y-2 text-sm"></div>
+      </section>
+
+      <section>
+        <h2 class="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Education</h2>
+        <div id="cv-education" class="space-y-3 text-sm"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <script>
+    const API_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+
+    async function loadCV() {
+      const statusEl = document.getElementById('status');
+      try {
+        const res = await fetch(API_URL, { redirect: 'follow' });
+        const data = await res.json();
+        const p = data.perfil;
+
+        // 1. Header & Contact
+        document.title = `${p.Nombre} | CV`;
+        document.getElementById('cv-name').textContent = p.Nombre || '';
+        document.getElementById('cv-title').textContent = p.Titulo || '';
+        document.getElementById('cv-summary').textContent = p.Resumen || '';
+
+        const contactItems = [p.Ubicacion, p.Email, p.Telefono, p.LinkedIn, p.GitHub].filter(Boolean);
+        document.getElementById('cv-contact').innerHTML = contactItems
+          .map(item => `<span>${item}</span>`)
+          .join('<span class="text-zinc-300">|</span>');
+
+        // 2. Experience
+        document.getElementById('cv-experience').innerHTML = data.experiencia.map(exp => {
+          const bullets = String(exp.Logros || '')
+            .split('|')
+            .map(b => b.trim())
+            .filter(Boolean)
+            .map(b => `<li>${b}</li>`)
+            .join('');
+
+          return `
+            <div>
+              <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline">
+                <h3 class="font-semibold text-zinc-900">${exp.Puesto} <span class="font-normal text-zinc-500">· ${exp.Empresa}</span></h3>
+                <span class="text-xs font-medium text-zinc-500">${exp.Periodo}</span>
+              </div>
+              <ul class="list-disc list-outside ml-4 mt-1.5 space-y-1 text-sm text-zinc-700 leading-relaxed">
+                ${bullets}
+              </ul>
+            </div>
+          `;
+        }).join('');
+
+        // 3. Skills
+        document.getElementById('cv-skills').innerHTML = data.habilidades.map(sk => `
+          <div>
+            <span class="font-semibold text-zinc-900">${sk.Categoria}:</span>
+            <span class="text-zinc-700">${sk.Items}</span>
+          </div>
+        `).join('');
+
+        // 4. Education
+        document.getElementById('cv-education').innerHTML = data.educacion.map(ed => `
+          <div>
+            <div class="font-semibold text-zinc-900">${ed.Titulo}</div>
+            <div class="text-zinc-600">${ed.Institucion}</div>
+            <div class="text-xs text-zinc-400">${ed.Periodo}</div>
+          </div>
+        `).join('');
+
+        statusEl.textContent = 'Synced with Google Sheets';
+      } catch (err) {
+        statusEl.textContent = `Error loading data: ${err.message}`;
+        statusEl.classList.add('text-red-600');
+      }
+    }
+
+    loadCV();
+  </script>
+</body>
+</html>
