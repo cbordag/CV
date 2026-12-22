@@ -14,8 +14,8 @@
     }
 
     @page {
-      size: letter;
-      margin: 12mm;
+      size: letter portrait;
+      margin: 10mm;
     }
 
     @media print {
@@ -24,31 +24,81 @@
         font-synthesis-style: none !important;
         -webkit-font-smoothing: antialiased !important;
         text-rendering: geometricPrecision !important;
+        box-sizing: border-box !important;
       }
-      html, body, .cv-sheet, .cv-sheet * {
-        font-family: 'Inter', Arial, Helvetica, sans-serif !important;
-      }
-      body {
+      html, body {
+        width: 100% !important;
+        height: auto !important;
         background: #ffffff !important;
         padding: 0 !important;
         margin: 0 !important;
+        font-size: 9.5pt !important;
+        line-height: 1.32 !important;
+        overflow: visible !important;
+      }
+      body, .cv-sheet, .cv-sheet * {
+        font-family: 'Inter', Arial, Helvetica, sans-serif !important;
       }
       .no-print {
         display: none !important;
       }
       .cv-sheet {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
         box-shadow: none !important;
         border: none !important;
-        max-width: 100% !important;
+        border-radius: 0 !important;
         padding: 0 !important;
         margin: 0 !important;
-        border-radius: 0 !important;
       }
-      #cv-experience > div,
-      #cv-education > div,
-      #cv-skills > div {
-        break-inside: avoid;
-        page-break-inside: avoid;
+      header {
+        padding-bottom: 8px !important;
+        margin-bottom: 10px !important;
+      }
+      h1 {
+        font-size: 18pt !important;
+        line-height: 1.15 !important;
+      }
+      #cv-title {
+        font-size: 10.5pt !important;
+        margin-top: 2px !important;
+      }
+      #cv-contact {
+        font-size: 8.2pt !important;
+        margin-top: 4px !important;
+        gap: 6px !important;
+      }
+      #cv-summary {
+        font-size: 8.8pt !important;
+        margin-top: 6px !important;
+        line-height: 1.32 !important;
+      }
+      section {
+        margin-bottom: 10px !important;
+      }
+      h2 {
+        margin-bottom: 6px !important;
+        font-size: 7.5pt !important;
+      }
+      #cv-experience {
+        display: block !important;
+      }
+      #cv-experience > div {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        margin-bottom: 8px !important;
+      }
+      #cv-experience h3 {
+        font-size: 9.4pt !important;
+      }
+      #cv-experience ul {
+        margin-top: 2px !important;
+        font-size: 8.6pt !important;
+        line-height: 1.28 !important;
+      }
+      #cv-experience li {
+        margin-bottom: 1.5px !important;
       }
       .exp-header {
         display: flex !important;
@@ -58,7 +108,27 @@
       }
       .exp-date {
         white-space: nowrap !important;
-        margin-left: 12px !important;
+        margin-left: 10px !important;
+        font-size: 8pt !important;
+      }
+      .cv-bottom-grid {
+        display: grid !important;
+        grid-template-columns: 2fr 1fr !important;
+        gap: 16px !important;
+        padding-top: 8px !important;
+        margin-top: 6px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      #cv-skills, #cv-education {
+        font-size: 8.4pt !important;
+        line-height: 1.28 !important;
+      }
+      #cv-skills > div {
+        margin-bottom: 4px !important;
+      }
+      #cv-education > div {
+        margin-bottom: 6px !important;
       }
     }
   </style>
@@ -101,7 +171,7 @@
     </section>
 
     <!-- Skills & Education Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-zinc-200">
+    <div class="cv-bottom-grid grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-zinc-200">
       <section class="md:col-span-2">
         <h2 id="heading-skills" class="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Skills</h2>
         <div id="cv-skills" class="space-y-2 text-sm"></div>
