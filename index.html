@@ -4,21 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CV | Camilo Borda</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body {
-      font-family: 'Inter', Arial, Helvetica, sans-serif;
-    }
-
-    @page {
-      size: letter portrait;
-      margin: 10mm;
-    }
-
     @media print {
+      @page {
+        size: letter;
+        margin: 8mm;
+      }
       * {
         font-synthesis-weight: none !important;
         font-synthesis-style: none !important;
@@ -26,79 +18,69 @@
         text-rendering: geometricPrecision !important;
         box-sizing: border-box !important;
       }
-      html, body {
-        width: 100% !important;
-        height: auto !important;
+      body {
         background: #ffffff !important;
         padding: 0 !important;
         margin: 0 !important;
-        font-size: 9.5pt !important;
-        line-height: 1.32 !important;
-        overflow: visible !important;
-      }
-      body, .cv-sheet, .cv-sheet * {
-        font-family: 'Inter', Arial, Helvetica, sans-serif !important;
+        font-weight: 400 !important;
       }
       .no-print {
         display: none !important;
       }
       .cv-sheet {
-        width: 100% !important;
-        max-width: none !important;
-        min-width: 0 !important;
         box-shadow: none !important;
         border: none !important;
         border-radius: 0 !important;
+        max-width: 100% !important;
         padding: 0 !important;
         margin: 0 !important;
       }
-      header {
-        padding-bottom: 8px !important;
+      header.border-b {
+        padding-bottom: 10px !important;
         margin-bottom: 10px !important;
       }
-      h1 {
-        font-size: 18pt !important;
-        line-height: 1.15 !important;
+      #cv-name {
+        font-size: 20pt !important;
+        line-height: 1.1 !important;
       }
       #cv-title {
-        font-size: 10.5pt !important;
+        font-size: 11pt !important;
         margin-top: 2px !important;
       }
       #cv-contact {
         font-size: 8.2pt !important;
         margin-top: 4px !important;
-        gap: 6px !important;
       }
       #cv-summary {
-        font-size: 8.8pt !important;
+        font-size: 8.6pt !important;
         margin-top: 6px !important;
-        line-height: 1.32 !important;
+        line-height: 1.3 !important;
       }
-      section {
+      section.mb-7 {
         margin-bottom: 10px !important;
       }
-      h2 {
+      #heading-experience {
         margin-bottom: 6px !important;
-        font-size: 7.5pt !important;
-      }
-      #cv-experience {
-        display: block !important;
       }
       #cv-experience > div {
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-        margin-bottom: 8px !important;
+        margin-top: 0 !important;
+        margin-bottom: 7px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      #cv-experience > div:last-child {
+        margin-bottom: 0 !important;
       }
       #cv-experience h3 {
         font-size: 9.4pt !important;
       }
       #cv-experience ul {
         margin-top: 2px !important;
-        font-size: 8.6pt !important;
-        line-height: 1.28 !important;
+        font-size: 8.4pt !important;
+        line-height: 1.26 !important;
       }
       #cv-experience li {
-        margin-bottom: 1.5px !important;
+        margin-bottom: 1px !important;
       }
       .exp-header {
         display: flex !important;
@@ -109,31 +91,30 @@
       .exp-date {
         white-space: nowrap !important;
         margin-left: 10px !important;
-        font-size: 8pt !important;
       }
       .cv-bottom-grid {
         display: grid !important;
         grid-template-columns: 2fr 1fr !important;
-        gap: 16px !important;
-        padding-top: 8px !important;
-        margin-top: 6px !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
+        gap: 18px !important;
+        padding-top: 10px !important;
+        margin-top: 0 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
       #cv-skills, #cv-education {
-        font-size: 8.4pt !important;
+        font-size: 8.3pt !important;
         line-height: 1.28 !important;
       }
       #cv-skills > div {
-        margin-bottom: 4px !important;
+        margin-bottom: 3px !important;
       }
       #cv-education > div {
-        margin-bottom: 6px !important;
+        margin-bottom: 5px !important;
       }
     }
   </style>
 </head>
-<body class="bg-zinc-100 text-zinc-900 antialiased py-8 px-4">
+<body class="bg-zinc-100 text-zinc-900 font-sans antialiased py-8 px-4">
 
   <!-- Action Bar (Hidden when printing/saving as PDF) -->
   <div class="no-print max-w-4xl mx-auto mb-4 flex flex-wrap gap-3 justify-between items-center">
@@ -147,7 +128,7 @@
           ES
         </button>
       </div>
-      <button id="print-btn" type="button" onclick="printCV()" class="px-4 py-2 bg-zinc-900 hover:bg-zinc-700 text-white text-sm font-medium rounded-lg transition cursor-pointer">
+      <button id="print-btn" type="button" onclick="window.print()" class="px-4 py-2 bg-zinc-900 hover:bg-zinc-700 text-white text-sm font-medium rounded-lg transition cursor-pointer">
         Download / Print PDF
       </button>
     </div>
@@ -255,14 +236,6 @@
 
     let currentLang = localStorage.getItem('cv_lang') === 'es' ? 'es' : 'en';
     let rawData = null;
-
-    function printCV() {
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => window.print());
-      } else {
-        window.print();
-      }
-    }
 
     function applyStaticLabels() {
       const t = UI_TEXT[currentLang];
