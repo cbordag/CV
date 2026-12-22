@@ -53,7 +53,7 @@
 
   <!-- CV Container -->
   <main class="cv-sheet max-w-4xl mx-auto bg-white border border-zinc-200 shadow-sm rounded-xl p-8 md:p-12">
-    
+
     <!-- Header -->
     <header class="border-b border-zinc-200 pb-6 mb-6">
       <h1 id="cv-name" class="text-3xl font-bold tracking-tight text-zinc-950 uppercase">Loading...</h1>
@@ -64,4 +64,200 @@
 
     <!-- Experience -->
     <section class="mb-7">
-      
+      <h2 id="heading-experience" class="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-4">Experience</h2>
+      <div id="cv-experience" class="space-y-5"></div>
+    </section>
+
+    <!-- Skills & Education Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-zinc-200">
+      <section class="md:col-span-2">
+        <h2 id="heading-skills" class="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Skills</h2>
+        <div id="cv-skills" class="space-y-2 text-sm"></div>
+      </section>
+
+      <section>
+        <h2 id="heading-education" class="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-3">Education</h2>
+        <div id="cv-education" class="space-y-3 text-sm"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwpPHUeTVL7snTeOKBxblXBsmeIU38F-rw7OaR83cs11bQdeXo-2tZPL1O2_gssN00U/exec';
+
+    const UI_TEXT = {
+      en: {
+        syncing: 'Syncing with Google Sheets...',
+        synced: 'Synced with Google Sheets',
+        print: 'Download / Print PDF',
+        experience: 'Experience',
+        skills: 'Skills',
+        education: 'Education'
+      },
+      es: {
+        syncing: 'Sincronizando con Google Sheets...',
+        synced: 'Sincronizado con Google Sheets',
+        print: 'Descargar / Imprimir PDF',
+        experience: 'Experiencia',
+        skills: 'Habilidades',
+        education: 'Educación'
+      }
+    };
+
+    const ES_DATA = {
+      perfil: {
+        Titulo: 'Especialista en Soporte al Cliente y Operaciones Técnicas',
+        Resumen: 'Especialista bilingüe en Soporte al Cliente y Operaciones Técnicas con más de 10 años de experiencia remota resolviendo incidencias de usuarios, gestionando escalamientos de tickets, administrando cuentas y facturación, y liderando equipos globales de soporte. Fluidez en español e inglés en zona horaria alineada con EE. UU. (GMT-3).'
+      },
+      experiencia: [
+        {
+          Puesto: 'Creator Operations & Technical Support Specialist',
+          Empresa: 'stats.fm',
+          Periodo: 'Dic 2024 - Ago 2026',
+          Logros: 'Soporte técnico directo de Nivel 1 y Nivel 2, administración de cuentas y provisión de suscripciones Plus para 40-60 creadores activos y miembros de la comunidad|Administración de la comunidad de Discord de stats.fm, liderando el equipo de moderación y resolviendo fallos de la app en tiempo real|Enlace técnico entre usuarios e ingeniería: reproducción de errores, registro estructurado de reportes y comunicación de novedades|Análisis de tendencias de soporte y métricas de la plataforma con Metabase y BigQuery (SQL) para reducir fricción recurrente'
+        },
+        {
+          Puesto: 'Customer Success Representative & Fraud Analyst',
+          Empresa: 'Revel.xyz',
+          Periodo: 'Nov 2023 - Jun 2024',
+          Logros: 'Soporte remoto y resolución de problemas técnicos para una plataforma Web3 que combina IA, juegos de cartas coleccionables y activos digitales|Diagnóstico de errores de plataforma, priorización de colas de soporte y escalamiento de tickets complejos a ingeniería|Monitoreo de actividad y transacciones para detectar conductas sospechosas, prevenir fraude y proteger cuentas'
+        },
+        {
+          Puesto: 'Market Manager & User Support Lead',
+          Empresa: 'YouNow Inc.',
+          Periodo: 'Feb 2016 - Jul 2023 (7+ años)',
+          Logros: 'Ascenso desde moderador remoto de contenido a líder de soporte y Market Manager, supervisando un equipo remoto global de 60 personas|Resolución de disputas complejas de cobro, pasarelas de pago y compras dentro de la app, además de bloqueos de seguridad y apelaciones|Liderazgo de soporte en español, gestión de escalamientos y tiempos de respuesta rápidos en picos de transmisión en vivo|Incorporación y soporte técnico de creadores en la plataforma'
+        },
+        {
+          Puesto: 'IT Support & Systems Analyst',
+          Empresa: 'The Ritz-Carlton & Marriott Hotels',
+          Periodo: 'Jun 2013 - Sep 2015',
+          Logros: 'Soporte técnico presencial y remoto, diagnóstico de hardware y gestión de cuentas en Active Directory en dos hoteles|Resolución de fallos de red, estaciones de trabajo y sistemas punto de venta en un equipo de TI de dos personas|Apoyo en despliegue técnico, instalación de red y pruebas de sistema para la apertura de un tercer hotel'
+        }
+      ],
+      habilidades: [
+        { Categoria: 'Soporte al cliente y técnico', Items: 'Resolución Nivel 1/2, Triaje y Escalamiento de Tickets, Administración de Cuentas y Accesos, Disputas de Facturación y Pagos, Prevención de Fraude y Riesgos, Soporte Remoto' },
+        { Categoria: 'Plataformas y herramientas de soporte', Items: 'Zendesk, Zoho, HubSpot, Intercom, Administración de Discord, Slack, Google Workspace, Notion' },
+        { Categoria: 'Sistemas TI y datos', Items: 'Administración de Windows y Linux, Active Directory, Diagnóstico de Red, Metabase, BigQuery (SQL), Google Apps Script' },
+        { Categoria: 'Operaciones y liderazgo', Items: 'Supervisión de Equipos Remotos (60+ personas), Confianza y Seguridad (Trust & Safety), Moderación de Contenido, Documentación de Base de Conocimiento, Onboarding de Creadores' },
+        { Categoria: 'Idiomas', Items: 'Español (Nativo), Inglés (Dominio Profesional Completo)' }
+      ],
+      educacion: [
+        { Titulo: 'Certificado de Soporte de TI de Google', Institucion: 'Coursera / Google', Periodo: '2026' },
+        { Titulo: 'Certificado de Agentes de IA', Institucion: 'Coursera', Periodo: '2026' },
+        { Titulo: 'Ingeniería en Sonido Profesional', Institucion: 'Institución de Educación Superior (Chile)', Periodo: 'Completado' },
+        { Titulo: 'Ingeniería Electrónica', Institucion: 'Institución de Educación Superior (Chile)', Periodo: 'Completado' }
+      ]
+    };
+
+    let currentLang = localStorage.getItem('cv_lang') === 'es' ? 'es' : 'en';
+    let rawData = null;
+
+    function applyStaticLabels() {
+      const t = UI_TEXT[currentLang];
+      document.documentElement.lang = currentLang;
+      document.getElementById('print-btn').textContent = t.print;
+      document.getElementById('heading-experience').textContent = t.experience;
+      document.getElementById('heading-skills').textContent = t.skills;
+      document.getElementById('heading-education').textContent = t.education;
+
+      const tabEn = document.getElementById('tab-en');
+      const tabEs = document.getElementById('tab-es');
+      const isEs = currentLang === 'es';
+
+      tabEn.setAttribute('aria-selected', String(!isEs));
+      tabEs.setAttribute('aria-selected', String(isEs));
+      tabEn.className = isEs
+        ? 'px-3 py-1.5 rounded-md text-zinc-600 hover:text-zinc-900 transition'
+        : 'px-3 py-1.5 rounded-md bg-white text-zinc-900 shadow-sm transition';
+      tabEs.className = isEs
+        ? 'px-3 py-1.5 rounded-md bg-white text-zinc-900 shadow-sm transition'
+        : 'px-3 py-1.5 rounded-md text-zinc-600 hover:text-zinc-900 transition';
+    }
+
+    function renderCV(data) {
+      const isEs = currentLang === 'es';
+      const basePerfil = data.perfil || {};
+      const p = isEs ? { ...basePerfil, ...ES_DATA.perfil } : basePerfil;
+      const experiencia = isEs ? ES_DATA.experiencia : (data.experiencia || []);
+      const habilidades = isEs ? ES_DATA.habilidades : (data.habilidades || []);
+      const educacion = isEs ? ES_DATA.educacion : (data.educacion || []);
+
+      document.title = `${p.Nombre || 'Camilo Borda'} | CV`;
+      document.getElementById('cv-name').textContent = p.Nombre || '';
+      document.getElementById('cv-title').textContent = p.Titulo || '';
+      document.getElementById('cv-summary').textContent = p.Resumen || '';
+
+      const contactItems = [p.Ubicacion, p.Email, p.Telefono, p.LinkedIn, p.GitHub].filter(Boolean);
+      document.getElementById('cv-contact').innerHTML = contactItems
+        .map(item => `<span>${item}</span>`)
+        .join('<span class="text-zinc-300">|</span>');
+
+      document.getElementById('cv-experience').innerHTML = experiencia.map(exp => {
+        const bullets = String(exp.Logros || '')
+          .split('|')
+          .map(b => b.trim())
+          .filter(Boolean)
+          .map(b => `<li>${b}</li>`)
+          .join('');
+
+        return `
+          <div>
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline">
+              <h3 class="font-semibold text-zinc-900">${exp.Puesto} <span class="font-normal text-zinc-500">· ${exp.Empresa}</span></h3>
+              <span class="text-xs font-medium text-zinc-500">${exp.Periodo}</span>
+            </div>
+            <ul class="list-disc list-outside ml-4 mt-1.5 space-y-1 text-sm text-zinc-700 leading-relaxed">
+              ${bullets}
+            </ul>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cv-skills').innerHTML = habilidades.map(sk => `
+        <div>
+          <span class="font-semibold text-zinc-900">${sk.Categoria}:</span>
+          <span class="text-zinc-700">${sk.Items}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('cv-education').innerHTML = educacion.map(ed => `
+        <div>
+          <div class="font-semibold text-zinc-900">${ed.Titulo}</div>
+          <div class="text-zinc-600">${ed.Institucion}</div>
+          <div class="text-xs text-zinc-400">${ed.Periodo}</div>
+        </div>
+      `).join('');
+    }
+
+    function setLang(lang) {
+      currentLang = lang === 'es' ? 'es' : 'en';
+      localStorage.setItem('cv_lang', currentLang);
+      applyStaticLabels();
+      if (rawData) {
+        renderCV(rawData);
+        document.getElementById('status').textContent = UI_TEXT[currentLang].synced;
+      }
+    }
+
+    async function loadCV() {
+      const statusEl = document.getElementById('status');
+      applyStaticLabels();
+      statusEl.textContent = UI_TEXT[currentLang].syncing;
+
+      try {
+        const res = await fetch(API_URL, { redirect: 'follow' });
+        rawData = await res.json();
+        renderCV(rawData);
+        statusEl.textContent = UI_TEXT[currentLang].synced;
+      } catch (err) {
+        statusEl.textContent = `Error loading data: ${err.message}`;
+        statusEl.classList.add('text-red-600');
+      }
+    }
+
+    loadCV();
+  </script>
+</body>
+</html>
